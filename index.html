@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IMPORTANT QUESTION...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      animation: fadeIn 0.8s ease;
+      z-index: 2;
+      max-width: 90%;
+    }
+
+    .bear {
+      width: 180px;
+      margin-bottom: 15px;
+    }
+
+    h1, h2, p {
+      margin: 10px 0;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #nextBtn, #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating hearts */
+    #hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Page 1 -->
+  <div id="page1" class="page active">
+    <div class="card">
+      <h1>I have an important question…</h1>
+      <button id="nextBtn">Next →</button>
+    </div>
+  </div>
+
+  <!-- Page 2 -->
+  <div id="page2" class="page">
+    <div class="card">
+      <img src="https://media.tenor.com/VIChDQ6ejRQAAAAj/jumping-bear-hearts-no-png.gif" class="bear">
+      <h1>Nina Kimana…</h1>
+      <h2>Will you be my Valentine? 💘</h2>
+      <div>
+        <button id="yes">YES 💖</button>
+        <button id="no">NO 😅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page 3 -->
+  <div id="page3" class="page">
+    <div class="card">
+      <img src="https://media.tenor.com/f1xnRxTRxLAAAAAj/bears-with-kisses-bg.gif" class="bear">
+      <h1>Thank you for being my Valentine 💕</h1>
+      <p>I Love you, dispite everything that goes on. Forever and always!❤️</p>
+    </div>
+    <div id="hearts"></div>
+  </div>
+
+  <script>
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const page3 = document.getElementById("page3");
+
+    const nextBtn = document.getElementById("nextBtn");
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const heartsContainer = document.getElementById("hearts");
+
+    nextBtn.onclick = () => {
+      page1.classList.remove("active");
+      page2.classList.add("active");
+    };
+
+    noBtn.onmouseover = () => {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    };
+
+    yesBtn.onclick = () => {
+      page2.classList.remove("active");
+      page3.classList.add("active");
+      startHearts();
+    };
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
